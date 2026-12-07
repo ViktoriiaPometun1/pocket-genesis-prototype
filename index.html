@@ -410,7 +410,19 @@ function show(key){
       'category-keep':'Це демонстраційна дія: дані не змінено. У продукті виправлення користувача має залишатися пріоритетним.',
       'sync-help':'Перевірте доступ до банку та повторіть підключення. Після успішної синхронізації Pocket має показати дату останнього оновлення.'
     };
-    showToast(messages[btn.dataset.demoAction]);
+    if(btn.dataset.demoAction==='duplicate-yes' || btn.dataset.demoAction==='duplicate-no'){
+      const actions=result.querySelector('.decision-actions');
+      if(actions){
+        actions.innerHTML='';
+        const feedback=document.createElement('p');
+        feedback.className='decision-feedback';
+        feedback.setAttribute('role','status');
+        feedback.textContent=messages[btn.dataset.demoAction];
+        actions.replaceWith(feedback);
+      }
+    } else {
+      showToast(messages[btn.dataset.demoAction]);
+    }
   }));
   document.getElementById('source').textContent=d.source;
 }

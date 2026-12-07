@@ -259,84 +259,80 @@ a{color:inherit}
 
 
 
-/* Cohesive palette: plum, soft lavender and berry-red alerts */
+/* Unified Pocket palette: graphite, warm neutral and lemon accent */
 :root{
-  --ink:#352d3b;
-  --muted:#716878;
-  --soft:#918796;
-  --line:#e8e1e9;
+  --ink:#202720;
+  --muted:#667066;
+  --soft:#879087;
+  --line:#e5e9df;
   --paper:#fff;
-  --canvas:#f8f6f8;
-  --acid:#d8c8df;
-  --acid-deep:#765b80;
-  --acid-soft:#f1eaf3;
-  --night:#493b50;
-  --amber:#a43e55;
-  --amber-soft:#fbf0f2;
+  --canvas:#f6f7f1;
+  --acid:#d9f36a;
+  --acid-deep:#5f7133;
+  --acid-soft:#f1f6df;
+  --night:#202720;
+  --amber:#a45c22;
+  --amber-soft:#fff4e9;
 }
 body{
   color:var(--ink);
-  background:radial-gradient(ellipse at 92% 0%,rgba(216,200,223,.30),transparent 30rem),var(--canvas);
+  background:radial-gradient(ellipse at 92% 0%,rgba(217,243,106,.20),transparent 30rem),var(--canvas);
 }
 .hero{
-  background:linear-gradient(125deg,#493b50 0%,#705878 100%);
-  box-shadow:0 18px 42px rgba(73,59,80,.13);
+  background:linear-gradient(125deg,#202720 0%,#354333 100%);
+  box-shadow:0 18px 42px rgba(32,39,32,.13);
 }
 .hero:before{
-  border-color:rgba(232,216,238,.25);
-  box-shadow:0 0 0 34px rgba(232,216,238,.05),0 0 0 72px rgba(232,216,238,.03),0 0 0 112px rgba(232,216,238,.02);
+  border-color:rgba(217,243,106,.25);
+  box-shadow:0 0 0 34px rgba(217,243,106,.05),0 0 0 72px rgba(217,243,106,.03),0 0 0 112px rgba(217,243,106,.02);
 }
-.kicker,.promise svg,.hero-note-dot{color:#e5d7e9}
-.kicker:before,.hero-note-dot{background:#e5d7e9}
-.hero p{color:#eee7f0}
-.hero-note{color:#e2d9e5}
-.brand-mark,.skip-link{background:#d8c8df;color:#493b50}
-.top-nav a:hover{background:#f1eaf3;color:#493b50}
-.case.active{border-color:#d8c8df;background:#f1eaf3;box-shadow:inset 3px 0 0 #765b80}
-.case-icon{color:#765b80;background:#f1eaf3}
-.case.active .case-icon{color:#f1eaf3;background:#493b50}
-.status.good,.status.info,.test-count,.test-pass{color:#5d7866;background:#edf3ee}
-.status.warn{color:#a43e55;background:#fbf0f2}
-.purchase-icon{background:#f2edf3}
-.duplicate-card{border-color:#e9cbd3;background:#fff7f8}
-.duplicate-card small{color:#995064}
-.timeline-item{border-color:#e9cbd3;background:#fff7f8}
-.timeline-dot{background:#b94b64;box-shadow:0 0 0 4px #f8e6eb}
-.result.warning{border-color:#e9cbd3;background:#fbf0f2}
-.result.warning .result-icon{color:#a43e55}
-.result.info,.result:not(.warning){border-color:#e5dce8;background:#f8f4f9}
-.result-icon{color:#765b80}
-.action{color:#fff;background:#624c6b}
-.action:hover{background:#493b50}
-.secondary-action{border-color:#e0d4e4;color:#624c6b;background:#f4eef6}
-.secondary-action:hover{color:#493b50;background:#eae0ee}
-.decision-feedback{border-color:#e0d4e4;color:#5e4d66;background:#f4eef6}
-.decision-feedback strong{color:#493b50}
-.pipeline,.test-report{border-color:#e8e1e9;background:#fff}
-.pipeline-step span{color:#765b80}
-.explain{border-color:#e8e1e9;color:#625968;background:#f7f3f8}
-.signal-row,.meta span,.category-box{border-color:#e8e1e9;background:#fff}
-.category-box.selected{border-color:#d8c8df;background:#f1eaf3}
-.toast{border-color:rgba(232,216,238,.35);background:#493b50}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:#9b7ba5}
-
-
-/* Explicitly unify every demo action button, including the sync confirmation */
+.kicker,.promise svg,.hero-note-dot{color:#d9f36a}
+.kicker:before,.hero-note-dot{background:#d9f36a}
+.hero p{color:#e4e9df}
+.hero-note{color:#c6cec3}
+.brand-mark,.skip-link{background:#d9f36a;color:#202720}
+.top-nav a:hover{background:#f1f6df;color:#354333}
+.case.active{border-color:#d9e7ad;background:#f1f6df;box-shadow:inset 3px 0 0 #91ad3d}
+.case-icon{color:#657c3b;background:#f1f6df}
+.case.active .case-icon{color:#d9f36a;background:#202720}
+.status.good,.status.info,.test-count,.test-pass{color:#526b37;background:#f1f6e8}
+.status.warn{color:#98551e;background:#fff4e9}
+.purchase-icon{background:#f2f4ec}
+.duplicate-card{border-color:#f0dfcf;background:#fff9f3}
+.duplicate-card small{color:#9a795d}
+.timeline-item{border-color:#f0dfcf;background:#fff9f3}
+.timeline-dot{background:#b9783f;box-shadow:0 0 0 4px #f8eadb}
+.result.warning{border-color:#f0dfcf;background:#fff7ef}
+.result.warning .result-icon{color:#a45c22}
+.result.info,.result:not(.warning){border-color:#e5e9df;background:#f7f9f2}
+.result-icon{color:#647b3b}
+.action{color:#202720;background:#d9f36a}
+.action:hover{color:#202720;background:#c9e45a}
+.secondary-action{border-color:#dfe5d8;color:#354333;background:#f5f7f1}
+.secondary-action:hover{color:#202720;background:#eaf0df}
+.decision-feedback{border-color:#dfe7d2;color:#53634a;background:#f4f8eb}
+.decision-feedback strong{color:#354333}
+.pipeline,.test-report{border-color:#e5e9df;background:#fff}
+.pipeline-step span{color:#647b3b}
+.explain{border-color:#e5e9df;color:#667066;background:#f7f9f2}
+.signal-row,.meta span,.category-box{border-color:#e5e9df;background:#fbfcf8}
+.category-box.selected{border-color:#d9e7ad;background:#f1f6df}
+.toast{border-color:rgba(217,243,106,.35);background:#202720}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:#91ad3d}
 #demo .result .action,
 #demo .decision-feedback .action,
 #demo button.action[data-demo-action="sync-close"]{
-  color:#fff !important;
-  background:#624c6b !important;
-  border-color:#624c6b !important;
+  color:#202720 !important;
+  background:#d9f36a !important;
+  border-color:#d9f36a !important;
 }
 #demo .result .action:hover,
 #demo .decision-feedback .action:hover,
 #demo button.action[data-demo-action="sync-close"]:hover{
-  color:#fff !important;
-  background:#493b50 !important;
-  border-color:#493b50 !important;
+  color:#202720 !important;
+  background:#c9e45a !important;
+  border-color:#c9e45a !important;
 }
-
 </style>
 </head>
 <body>
@@ -397,6 +393,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:#9b7ba5
         <div class="pipeline-step"><span>3 · Результат (Output)</span><strong id="pipeline-output-title">Пояснюємо результат</strong><p id="pipeline-output">Показуємо, що саме варто перевірити, і пропонуємо наступний крок. Рішення залишається за вами.</p></div>
       </div>
     </section>
+    <p class="pipeline-disclaimer"><strong>Межі прототипу:</strong> це інтерактивна демонстрація заздалегідь підготовлених сценаріїв і правил на навчальних даних. Вона не запускає реальну AI-модель і не підключена до банку. У реальному продукті AI може пояснювати сигнали, але будь-які зміни підтверджує користувач.</p>
     <section class="test-report" id="tests" aria-labelledby="test-report-title">
       <div class="test-report-head"><div><h3 id="test-report-title">Як ми перевірили прототип</h3><p>Чотири приклади з навчальних даних Pocket: вхідні дані, очікувана реакція та результат прототипу</p></div><span class="test-count">4 сценарії</span></div>
       <div class="test-cases">

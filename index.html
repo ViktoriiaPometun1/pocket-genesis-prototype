@@ -128,6 +128,11 @@ a{color:inherit}
 .secondary-action:hover{color:#28331f;background:#e8efd9}
 .decision-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
 .decision-actions .action{flex:1;margin-top:0}
+.decision-feedback{margin:11px 0 0;padding:11px 13px;border:1px solid #dce9c1;border-radius:11px;color:#465b2a;background:#f4f9e9;font-size:13px;line-height:1.55}
+.decision-feedback strong{display:block;margin-bottom:3px;color:#34451f}
+.sync-steps{margin:9px 0 0;padding:11px 13px 11px 30px;border:1px solid #e4e9dc;border-radius:11px;color:#59634f;background:#fafbf7;font-size:12px;line-height:1.6}
+.sync-steps li+li{margin-top:5px}
+
 .pipeline{margin:17px 0 0;padding:19px;border:1px solid #e4e9dc;border-radius:16px;background:#fafbf7}
 .pipeline-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
 .pipeline-head h3{margin:0;font-size:17px;letter-spacing:-.025em}
@@ -403,26 +408,27 @@ function show(key){
   }[key];
   result.innerHTML=`<span class="result-icon" aria-hidden="true">${d.resultIcon}</span><div class="result-copy"><h3>${d.resultTitle}</h3><p>${d.resultText}</p>${actionMarkup}</div>`;
   result.querySelectorAll('[data-demo-action]').forEach(btn=>btn.addEventListener('click',()=>{
+    const action=btn.dataset.demoAction;
     const messages = {
       summary:'Усе гаразд — у реальному Pocket тут відкрився б повний підсумок витрат.',
-      'duplicate-yes':'Це демонстраційна дія: реальні записи не змінено. У продукті перед приховуванням або об’єднанням потрібне окреме підтвердження.',
-      'duplicate-no':'Дякуємо за перевірку. Обидва платежі залишаються окремими — без автоматичного видалення.',
-      'category-keep':'Це демонстраційна дія: дані не змінено. У продукті виправлення користувача має залишатися пріоритетним.',
-      'sync-help':'Перевірте доступ до банку та повторіть підключення. Після успішної синхронізації Pocket має показати дату останнього оновлення.'
+      'duplicate-yes':'Вашу відповідь враховано. У цьому демо записи не змінюються; у реальному продукті перед об’єднанням або приховуванням потрібне окреме підтвердження.',
+      'duplicate-no':'Вашу відповідь враховано. Обидві покупки залишаються окремими — без автоматичного видалення.',
+      'category-keep':'Ваш вибір збережено в межах цього демо. У реальному продукті це виправлення має мати пріоритет у наступних підсумках.'
     };
-    if(btn.dataset.demoAction==='duplicate-yes' || btn.dataset.demoAction==='duplicate-no'){
-      const actions=result.querySelector('.decision-actions');
-      if(actions){
-        actions.innerHTML='';
-        const feedback=document.createElement('p');
-        feedback.className='decision-feedback';
-        feedback.setAttribute('role','status');
-        feedback.textContent=messages[btn.dataset.demoAction];
-        actions.replaceWith(feedback);
-      }
-    } else {
-      showToast(messages[btn.dataset.demoAction]);
+    if(action==='sync-help'){
+      btn.remove();
+      const help=document.createElement('div');
+      help.className='decision-feedback';
+      help.setAttribute('role','status');
+      help.innerHTML='<strong>Як спробувати відновити синхронізацію</strong><ol class="sync-steps"><li>Перевірте інтернет-з’єднання та чи доступний застосунок вашого банку.</li><li>Відкрийте налаштування підключеного рахунку в Pocket і перевірте статус доступу.</li><li>Якщо банк просить повторну авторизацію, пройдіть її лише у захищеному вікні банку.</li><li>Поверніться до Pocket і натисніть «Оновити» або «Спробувати ще раз».</li><li>Переконайтеся, що з’явилася нова дата останньої успішної синхронізації. Якщо помилка лишилася — зверніться до підтримки Pocket або банку.</li></ol><span>Це інструкція для демонстрації: прототип не підключений до банку й не запускає синхронізацію.</span>';
+      btn.insertAdjacentElement('afterend',help);
+      return;
     }
+    const feedback=document.createElement('p');
+    feedback.className='decision-feedback';
+    feedback.setAttribute('role','status');
+    feedback.textContent=messages[action] || 'Дію враховано в демонстраційному сценарії.';
+    btn.replaceWith(feedback);
   }));
   document.getElementById('source').textContent=d.source;
 }

@@ -8,23 +8,23 @@
 <style>
 :root{
   color-scheme:light;
-  --ink:#20251a;
-  --muted:#626b5b;
-  --soft:#78816f;
-  --line:#e4e9dc;
+  --ink:#26352d;
+  --muted:#657168;
+  --soft:#7d887f;
+  --line:#e2e8df;
   --paper:#fff;
-  --canvas:#f7f9f2;
-  --acid:#d6ff62;
-  --acid-deep:#6c941a;
-  --acid-soft:#f1f8df;
-  --night:#20251a;
-  --amber:#98551e;
-  --amber-soft:#fff5e9;
+  --canvas:#f5f7f3;
+  --acid:#c8dda9;
+  --acid-deep:#587b4d;
+  --acid-soft:#edf4e7;
+  --night:#263b32;
+  --amber:#95633c;
+  --amber-soft:#fbf2e9;
   --shadow:0 12px 34px rgba(32,37,26,.055);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 92% 0%,rgba(214,255,98,.19),transparent 26rem),var(--canvas);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 92% 0%,rgba(200,221,169,.25),transparent 26rem),var(--canvas);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #8eae43;outline-offset:3px}
 a{color:inherit}
@@ -38,8 +38,8 @@ a{color:inherit}
 .top-right{display:flex;align-items:center;gap:18px}
 .top-nav{display:flex;align-items:center;gap:6px}
 .top-nav a{padding:8px 11px;border-radius:9px;color:var(--muted);font-size:13px;font-weight:700;text-decoration:none}
-.top-nav a:hover{background:#edf3e2;color:var(--ink)}
-.top-label{padding:7px 11px;border:1px solid #dce8c3;border-radius:999px;color:#4f6e18;background:#f2f8e6;font-size:10px;font-weight:850;letter-spacing:.07em}
+.top-nav a:hover{background:#eaf0e8;color:var(--ink)}
+.top-label{padding:7px 11px;border:1px solid #d9e5d2;border-radius:999px;color:#4f6b4b;background:#eff5ec;font-size:10px;font-weight:850;letter-spacing:.07em}
 .hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(25px,4vw,42px);border-radius:25px;color:#fff;background:var(--night);box-shadow:0 18px 42px rgba(25,31,17,.12)}
 .hero:before{position:absolute;z-index:-1;top:-235px;right:-95px;width:410px;height:410px;border:1px solid rgba(214,255,98,.25);border-radius:50%;box-shadow:0 0 0 34px rgba(214,255,98,.035),0 0 0 72px rgba(214,255,98,.025),0 0 0 112px rgba(214,255,98,.018);content:"";pointer-events:none}
 .kicker{display:inline-flex;align-items:center;gap:8px;color:var(--acid);font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
@@ -59,8 +59,8 @@ a{color:inherit}
 .cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .case{display:flex;min-width:0;min-height:76px;align-items:center;gap:11px;padding:12px;border:1px solid #e8ecdf;border-radius:14px;color:var(--ink);background:#fbfcf8;text-align:left;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
 .case:hover{transform:translateY(-1px);border-color:#d6e5b7;background:#fff}
-.case.active{border-color:#cfe49b;background:var(--acid-soft);box-shadow:inset 3px 0 0 var(--acid-deep)}
-.case-icon{display:grid;width:38px;height:38px;flex:none;place-items:center;border-radius:11px;color:#648a1a;background:#eff6df}
+.case.active{border-color:#cbdcc1;background:var(--acid-soft);box-shadow:inset 3px 0 0 var(--acid-deep)}
+.case-icon{display:grid;width:38px;height:38px;flex:none;place-items:center;border-radius:11px;color:#587b4d;background:#edf4e7}
 .case.active .case-icon{color:var(--acid);background:var(--night)}
 .case-icon svg{width:19px;height:19px}
 .case-copy{min-width:0}
@@ -73,7 +73,7 @@ a{color:inherit}
 .panel-title p{max-width:720px;margin:7px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
 .status{display:inline-flex;flex:none;align-items:center;gap:7px;padding:8px 11px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
 .status:before{width:7px;height:7px;border-radius:50%;background:currentColor;content:""}
-.status.good,.status.info{color:#547718;background:#f0f7e2}
+.status.good,.status.info{color:#4f7048;background:#edf4e9}
 .status.warn{color:var(--amber);background:var(--amber-soft)}
 .meta{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0 19px}
 .meta span{padding:7px 10px;border:1px solid #e9ede3;border-radius:9px;color:var(--muted);background:#fafbf8;font-size:12px}
@@ -102,7 +102,7 @@ a{color:inherit}
 .explain strong{color:var(--ink)}
 .category-compare{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);align-items:center;gap:9px}
 .category-box{min-width:0;padding:15px;border:1px solid #e9ede4;border-radius:14px;background:#fafbf8}
-.category-box.selected{border-color:#d3e6a8;background:var(--acid-soft)}
+.category-box.selected{border-color:#cbdcc1;background:var(--acid-soft)}
 .category-box small{display:block;color:var(--muted);font-size:12px}
 .category-box strong{display:block;margin-top:5px;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
 .category-arrow{color:#89917e;font-size:22px;text-align:center}
@@ -115,7 +115,7 @@ a{color:inherit}
 .result{display:flex;align-items:flex-start;gap:12px;margin-top:17px;padding:15px;border:1px solid #dce9c1;border-radius:14px;background:#f4f9e9}
 .result.warning{border-color:#f0dfcb;background:var(--amber-soft)}
 .result.info{border-color:#dce9c1;background:#f4f9e9}
-.result-icon{display:grid;width:36px;height:36px;flex:none;place-items:center;border-radius:10px;color:#638a19;background:#fff}
+.result-icon{display:grid;width:36px;height:36px;flex:none;place-items:center;border-radius:10px;color:#587b4d;background:#fff}
 .result.warning .result-icon{color:var(--amber)}
 .result-icon svg{width:19px;height:19px}
 .result-copy{min-width:0;flex:1}
@@ -146,7 +146,7 @@ a{color:inherit}
 .test-report-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}
 .test-report-head h3{margin:0;font-size:17px;letter-spacing:-.025em}
 .test-report-head p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
-.test-count{flex:none;padding:6px 10px;border-radius:999px;color:#547718;background:#eff7dc;font-size:11px;font-weight:850}
+.test-count{flex:none;padding:6px 10px;border-radius:999px;color:#4f7048;background:#edf4e9;font-size:11px;font-weight:850}
 .test-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .test-case{min-width:0;padding:14px;border:1px solid #e9ede4;border-radius:12px;background:#fff}
 .test-case-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -410,25 +410,30 @@ function show(key){
   result.querySelectorAll('[data-demo-action]').forEach(btn=>btn.addEventListener('click',()=>{
     const action=btn.dataset.demoAction;
     const messages = {
-      summary:'Усе гаразд — у реальному Pocket тут відкрився б повний підсумок витрат.',
-      'duplicate-yes':'Вашу відповідь враховано. У цьому демо записи не змінюються; у реальному продукті перед об’єднанням або приховуванням потрібне окреме підтвердження.',
-      'duplicate-no':'Вашу відповідь враховано. Обидві покупки залишаються окремими — без автоматичного видалення.',
-      'category-keep':'Ваш вибір підтверджено в цьому демонстраційному сценарії. Він не записується в обліковий запис, але в реальному Pocket має мати пріоритет у наступних підсумках.'
+      summary:'Усе гаразд — у цьому сценарії позначених проблем не знайдено. Повний підсумок витрат можна переглянути окремо.',
+      'duplicate-yes':'Відповідь збережена в межах демо: ви підтвердили, що це повтор. Реальні транзакції не змінюються.',
+      'duplicate-no':'Відповідь збережена в межах демо: ви вважаєте покупки різними. Обидва записи залишаються окремими.',
+      'category-keep':'Ваш вибір збережено в межах демо. У реальному Pocket це виправлення має враховуватися в наступних підсумках.'
     };
     if(action==='sync-help'){
-      btn.remove();
       const help=document.createElement('div');
       help.className='decision-feedback';
       help.setAttribute('role','status');
-      help.innerHTML='<strong>Як спробувати відновити синхронізацію</strong><ol class="sync-steps"><li>Перевірте інтернет-з’єднання та чи доступний застосунок вашого банку.</li><li>Відкрийте налаштування підключеного рахунку в Pocket і перевірте статус доступу.</li><li>Якщо банк просить повторну авторизацію, пройдіть її лише у захищеному вікні банку.</li><li>Поверніться до Pocket і натисніть «Оновити» або «Спробувати ще раз».</li><li>Переконайтеся, що з’явилася нова дата останньої успішної синхронізації. Якщо помилка лишилася — зверніться до підтримки Pocket або банку.</li></ol><span>Після повторної авторизації зачекайте на підтвердження успішного оновлення. Якщо дата останньої синхронізації не змінилася, не вважайте баланс і підсумки актуальними. Це інструкція для демонстрації: прототип не підключений до банку й не запускає синхронізацію.</span>';
-      btn.insertAdjacentElement('afterend',help);
+      help.innerHTML='<strong>Інструкція з відновлення синхронізації</strong><ol class="sync-steps"><li>Перевірте інтернет-з’єднання та чи працює застосунок вашого банку.</li><li>У налаштуваннях Pocket відкрийте підключений рахунок і перевірте статус доступу.</li><li>Якщо потрібна повторна авторизація, виконайте її лише в захищеному вікні банку.</li><li>Поверніться до Pocket і запустіть оновлення даних ще раз.</li><li>Перевірте дату останньої успішної синхронізації. Якщо вона не змінилася, зверніться до підтримки Pocket або банку.</li></ol><span>Після успішного оновлення повідомлення про збій має зникнути. Поки цього не сталося, баланс і підсумки можуть бути неповними. Це демонстрація: прототип не підключений до банку й не запускає реальну синхронізацію.</span>';
+      btn.replaceWith(help);
+      showToast('Інструкцію з відновлення синхронізації показано нижче.');
       return;
     }
     const feedback=document.createElement('p');
     feedback.className='decision-feedback';
     feedback.setAttribute('role','status');
     feedback.textContent=messages[action] || 'Дію враховано в демонстраційному сценарії.';
-    btn.replaceWith(feedback);
+    if(action==='duplicate-yes' || action==='duplicate-no'){
+      btn.closest('.decision-actions').replaceWith(feedback);
+    }else{
+      btn.replaceWith(feedback);
+    }
+    showToast(feedback.textContent);
   }));
   document.getElementById('source').textContent=d.source;
 }

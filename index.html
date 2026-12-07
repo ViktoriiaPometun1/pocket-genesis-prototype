@@ -320,6 +320,23 @@ body{
 .toast{border-color:rgba(232,216,238,.35);background:#493b50}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:#9b7ba5}
 
+
+/* Explicitly unify every demo action button, including the sync confirmation */
+#demo .result .action,
+#demo .decision-feedback .action,
+#demo button.action[data-demo-action="sync-close"]{
+  color:#fff !important;
+  background:#624c6b !important;
+  border-color:#624c6b !important;
+}
+#demo .result .action:hover,
+#demo .decision-feedback .action:hover,
+#demo button.action[data-demo-action="sync-close"]:hover{
+  color:#fff !important;
+  background:#493b50 !important;
+  border-color:#493b50 !important;
+}
+
 </style>
 </head>
 <body>

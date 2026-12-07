@@ -403,23 +403,23 @@ function show(key){
   const actionMarkup = {
     clear: '<button class="action secondary-action" type="button" data-demo-action="summary">Зрозуміло</button>',
     duplicate: '<div class="decision-actions"><button class="action" type="button" data-demo-action="duplicate-yes">Так, це повтор</button><button class="action secondary-action" type="button" data-demo-action="duplicate-no">Ні, це різні покупки</button></div>',
-    category: '<button class="action" type="button" data-demo-action="category-keep">Залишити мій вибір</button>',
-    sync: '<button class="action" type="button" data-demo-action="sync-help">Як відновити синхронізацію?</button>'
+    category: '<button class="action" type="button" data-demo-action="category-keep">Залишити ваш вибір</button>',
+    sync: '<button class="action" type="button" data-demo-action="sync-help">Як оновити синхронізацію?</button>'
   }[key];
   result.innerHTML=`<span class="result-icon" aria-hidden="true">${d.resultIcon}</span><div class="result-copy"><h3>${d.resultTitle}</h3><p>${d.resultText}</p>${actionMarkup}</div>`;
   result.querySelectorAll('[data-demo-action]').forEach(btn=>btn.addEventListener('click',()=>{
     const action=btn.dataset.demoAction;
     const messages = {
       summary:'Усе гаразд — у цьому сценарії позначених проблем не знайдено. Повний підсумок витрат можна переглянути окремо.',
-      'duplicate-yes':'Відповідь збережена в межах демо: ви підтвердили, що це повтор. Реальні транзакції не змінюються.',
-      'duplicate-no':'Відповідь збережена в межах демо: ви вважаєте покупки різними. Обидва записи залишаються окремими.',
-      'category-keep':'Ваш вибір збережено в межах демо. У реальному Pocket це виправлення має враховуватися в наступних підсумках.'
+      'duplicate-yes':'Відповідь збережено. Ви позначили ці записи як повторну покупку. У реальному Pocket це має передаватися на обробку, а не видаляти транзакцію без підтвердження.',
+      'duplicate-no':'Відповідь збережено. Ви підтвердили, що це різні покупки, тому обидва записи залишаються окремими.',
+      'category-keep':'Відповідь збережено. Ваш вибір категорії буде враховано в наступних підсумках.'
     };
     if(action==='sync-help'){
       const help=document.createElement('div');
       help.className='decision-feedback';
       help.setAttribute('role','status');
-      help.innerHTML='<strong>Що зробити, щоб оновити банківські дані?</strong><p style="margin:5px 0 8px">1. Перевірте інтернет і відкрийте застосунок банку. 2. У Pocket перейдіть до підключеного рахунку. 3. Якщо з’явився запит, повторно підтвердьте доступ у захищеному вікні банку. 4. Поверніться до Pocket і натисніть «Оновити дані» біля рахунку. 5. Перевірте, чи змінилася дата останньої синхронізації.</p><strong>Як зрозуміти, що все вдалося?</strong><span>З’явиться повідомлення «Синхронізацію оновлено», а дата останнього оновлення стане поточною. Якщо помилка залишилася, зверніться до підтримки Pocket або банку. До успішного оновлення витрати й баланс можуть бути неповними.</span><p style="margin:8px 0 0;color:#657168;font-size:12px">Це приклад повідомлення в навчальному прототипі. Він не підключений до банку й не запускає справжню синхронізацію.</p>';
+      help.innerHTML='<strong>Як оновити синхронізацію</strong><ol style="margin:7px 0 10px;padding-left:20px"><li>Перевірте, чи є інтернет-з’єднання.</li><li>Відкрийте застосунок свого банку та переконайтеся, що рахунок активний.</li><li>У Pocket відкрийте підключений рахунок.</li><li>Якщо Pocket просить підтвердити доступ, пройдіть повторну авторизацію у захищеному вікні банку.</li><li>Поверніться до Pocket і натисніть «Оновити дані».</li><li>Перевірте дату останньої синхронізації.</li></ol><strong>Що має з’явитися після успішного оновлення?</strong><p style="margin:5px 0 8px">Повідомлення «Синхронізацію оновлено», а дата останнього оновлення зміниться на поточну. Якщо цього не сталося, дані ще не оновилися — баланс і витрати можуть бути неповними. Зверніться до підтримки Pocket або банку.</p><p style="margin:8px 0 0;color:#657168;font-size:12px">У цьому навчальному прототипі інструкція демонстраційна: він не підключений до банку та не запускає реальне оновлення.</p>';
       btn.replaceWith(help);
       showToast('Інструкція з оновлення банківських даних відкрита.');
       return;
@@ -427,13 +427,19 @@ function show(key){
     const feedback=document.createElement('p');
     feedback.className='decision-feedback';
     feedback.setAttribute('role','status');
-    feedback.textContent=messages[action] || 'Дію враховано в демонстраційному сценарії.';
+    if(action==='duplicate-yes' || action==='duplicate-no' || action==='category-keep'){
+      feedback.innerHTML='<strong>Відповідь збережено</strong><span></span>';
+      feedback.querySelector('span').textContent=messages[action];
+    }else{
+      feedback.textContent=messages[action] || 'Дію враховано в демонстраційному сценарії.';
+    }
     if(action==='duplicate-yes' || action==='duplicate-no'){
-      btn.closest('.decision-actions').replaceWith(feedback);
+      const choices=btn.closest('.decision-actions');
+      if(choices) choices.replaceWith(feedback);
     }else{
       btn.replaceWith(feedback);
     }
-    showToast(feedback.textContent);
+    showToast(action==='duplicate-yes' || action==='duplicate-no' || action==='category-keep' ? 'Відповідь збережено' : feedback.textContent);
   }));
   document.getElementById('source').textContent=d.source;
 }

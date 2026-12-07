@@ -159,6 +159,7 @@ button:focus-visible, summary:focus-visible {
 .secondary-action:hover { color: #242735; background: #e8e9ef; }
 .decision-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
 .decision-actions .action { flex: 1; margin-top: 0; }
+.pipeline{margin:18px 0 0;padding:16px;border:1px solid #e7e8ef;border-radius:15px;background:#fbfbfd}.pipeline-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:11px}.pipeline-head h3{margin:0;font-size:13px;letter-spacing:-.02em}.pipeline-note{color:#858895;font-size:10px;text-align:right}.pipeline-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pipeline-step{min-width:0;padding:11px;border:1px solid #ececf1;border-radius:11px;background:#fff}.pipeline-step span{display:block;margin-bottom:6px;color:#626b9d;font-size:9px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.pipeline-step strong{display:block;font-size:11px;line-height:1.35}.pipeline-step p{margin:5px 0 0;color:#858895;font-size:10px;line-height:1.45}@media(max-width:560px){.pipeline{padding:11px}.pipeline-head{display:block}.pipeline-note{margin-top:4px;text-align:left}.pipeline-grid{grid-template-columns:1fr;gap:6px}.pipeline-step{display:grid;grid-template-columns:74px minmax(0,1fr);column-gap:8px;padding:9px}.pipeline-step span{grid-row:span 2;margin:2px 0 0}.pipeline-step strong{font-size:10px}.pipeline-step p{margin-top:2px;font-size:9px}}
 .how { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin-top: 16px; }
 .how-item { min-width: 0; padding: 13px; border: 1px solid #ececf1; border-radius: 13px; background: #fafafd; }
 .how-number { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 8px; color: var(--acid); background: var(--night); font-size: 11px; font-weight: 850; }
@@ -297,6 +298,14 @@ button:focus-visible, summary:focus-visible {
       <span class="result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
       <div class="result-copy"><h3>Можна переглядати підсумок витрат</h3><p>У цих записах немає позначених повторів або проблем із банком.</p></div>
     </section>
+    <section class="pipeline" aria-label="AI pipeline">
+      <div class="pipeline-head"><h3>AI-перевірка: input → processing → output</h3><span class="pipeline-note">Симуляція логіки · не live AI</span></div>
+      <div class="pipeline-grid">
+        <div class="pipeline-step"><span>01 · Input</span><strong id="pipeline-input-title">Транзакції користувача</strong><p id="pipeline-input">Дані з навчальної вибірки Pocket.</p></div>
+        <div class="pipeline-step"><span>02 · Processing</span><strong id="pipeline-process-title">Перевірка правил</strong><p id="pipeline-process">Порівнюємо поля та шукаємо сигнали ризику.</p></div>
+        <div class="pipeline-step"><span>03 · Output</span><strong id="pipeline-output-title">Результат перевірки</strong><p id="pipeline-output">Пояснення та рекомендований наступний крок.</p></div>
+      </div>
+    </section>
     <section class="how" aria-label="Як працює перевірка">
       <div class="how-item"><span class="how-number">1</span><strong>Знаходимо сигнал</strong><p>Показуємо конкретний запис або період, який потребує уваги.</p></div>
       <div class="how-item"><span class="how-number">2</span><strong>Пояснюємо причину</strong><p>Що саме не збігається і як це впливає на підсумок.</p></div>
@@ -359,6 +368,13 @@ const data = {
 };
 let toastTimer;
 function showToast(message){const toast=document.getElementById('toast');toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3500)}
+const pipelineCases = {
+clear:{inputTitle:'10 звичайних транзакцій',input:'Користувач U0002 · записи E00020–E00029.',processTitle:'Перевірка на позначені сигнали',process:'У прикладі немає записів, позначених як duplicate_transaction або sync_failed.',outputTitle:'Позначених проблем немає',output:'Можна переглядати підсумок; це не гарантує відсутності всіх можливих помилок.'},
+duplicate:{inputTitle:'Два схожі платежі',input:'Zalando · 25 серпня · $19.23 · E00078 та E00080.',processTitle:'Порівняння атрибутів',process:'Зіставляємо назву продавця, дату й суму; у датасеті E00080 вже має мітку duplicate_transaction.',outputTitle:'Можливий дублікат',output:'Показуємо збіг і просимо людину перевірити його. Автоматичного видалення немає.'},
+category:{inputTitle:'Подія виправлення категорії',input:'Metro ticket · $13.96 · користувач U0005.',processTitle:'Зчитування рішення користувача',process:'Беремо corrected_category = Dining із події category_corrected.',outputTitle:'Зберегти вибір користувача',output:'Виправлення має враховуватися в наступних підсумках; це не незалежно підтверджена помилка AI.'},
+sync:{inputTitle:'Події збою синхронізації',input:'Користувач U0006 · E00077 та E00081 · sync_failed.',processTitle:'Перевірка повноти даних',process:'Враховуємо примітку про відсутність банківських транзакцій понад 3 дні.',outputTitle:'Підсумок може бути неповним',output:'Попереджаємо користувача та радимо перевірити підключення й повторити синхронізацію.'}
+};
+function updatePipeline(key){const p=pipelineCases[key];document.getElementById('pipeline-input-title').textContent=p.inputTitle;document.getElementById('pipeline-input').textContent=p.input;document.getElementById('pipeline-process-title').textContent=p.processTitle;document.getElementById('pipeline-process').textContent=p.process;document.getElementById('pipeline-output-title').textContent=p.outputTitle;document.getElementById('pipeline-output').textContent=p.output;}
 function show(key){
   const d=data[key];
   document.querySelectorAll('.case').forEach(button=>{const active=button.dataset.case===key;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
@@ -366,6 +382,7 @@ function show(key){
   document.getElementById('intro').textContent=d.intro;
   const status=document.getElementById('status');status.className='status '+d.type;status.textContent=d.status;
   document.getElementById('meta').innerHTML=d.meta;
+  updatePipeline(key);
   document.getElementById('content').innerHTML=d.content;
   const result=document.getElementById('result');result.className='result '+d.resultType;
   const actionMarkup = {

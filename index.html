@@ -254,7 +254,7 @@ button:focus-visible, summary:focus-visible {
 <div class="shell">
   <header class="topbar">
     <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 9.2 17 19 7"/></svg></span><span>Pocket</span></div>
-    <span class="top-label">POCKET LAB · DATA TRUST</span>
+    <span class="top-label">POCKET · ПЕРЕВІРКА ВИТРАТ</span>
   </header>
 
   <section class="hero">
@@ -302,9 +302,9 @@ button:focus-visible, summary:focus-visible {
     <section class="pipeline" aria-label="Як працює перевірка покупок">
       <div class="pipeline-head"><h3>Як Pocket перевіряє ваші витрати</h3><span class="pipeline-note">Навчальна демонстрація · не підключена до банку</span></div>
       <div class="pipeline-grid">
-        <div class="pipeline-step"><span>1 · Що перевіряємо</span><strong id="pipeline-input-title">Ваші покупки та платежі</strong><p id="pipeline-input">Pocket переглядає записи, які надійшли з банку або були внесені вами.</p></div>
-        <div class="pipeline-step"><span>2 · Що помітили</span><strong id="pipeline-process-title">Шукаємо незвичні ситуації</strong><p id="pipeline-process">Порівнюємо магазин, дату й суму; перевіряємо, чи не було перерви в оновленні банківських даних.</p></div>
-        <div class="pipeline-step"><span>3 · Що це означає для вас</span><strong id="pipeline-output-title">Пояснюємо результат</strong><p id="pipeline-output">Показуємо, що саме варто перевірити, і пропонуємо наступний крок. Рішення залишається за вами.</p></div>
+        <div class="pipeline-step"><span>1 · Вхідні дані (Input)</span><strong id="pipeline-input-title">Ваші покупки та платежі</strong><p id="pipeline-input">Pocket переглядає записи, які надійшли з банку або були внесені вами.</p></div>
+        <div class="pipeline-step"><span>2 · Перевірка (Processing)</span><strong id="pipeline-process-title">Шукаємо незвичні ситуації</strong><p id="pipeline-process">Пояснюємо, чому з’явилося попередження: наприклад, дві покупки схожі або банк давно не передавав нові записи.</p></div>
+        <div class="pipeline-step"><span>3 · Результат (Output)</span><strong id="pipeline-output-title">Пояснюємо результат</strong><p id="pipeline-output">Показуємо, що саме варто перевірити, і пропонуємо наступний крок. Рішення залишається за вами.</p></div>
       </div>
     </section>
     <section class="how" aria-label="Як працює перевірка">
@@ -313,14 +313,14 @@ button:focus-visible, summary:focus-visible {
       <div class="how-item"><span class="how-number">3</span><strong>Ви вирішуєте</strong><p>Pocket нічого не видаляє і не виправляє без вашої згоди.</p></div>
     </section>
     <section class="test-report" aria-labelledby="test-report-title">
-      <div class="test-report-head"><div><h3 id="test-report-title">Як ми перевірили прототип</h3><p>Чотири приклади з навчального набору Pocket: що подали на перевірку та як має відповісти функція</p></div><span class="test-count">4 сценарії</span></div>
+      <div class="test-report-head"><div><h3 id="test-report-title">Як ми перевірили прототип</h3><p>Чотири приклади з даних Pocket: що перевіряємо та як функція має допомогти користувачу</p></div><span class="test-count">4 сценарії</span></div>
       <div class="test-cases">
-        <article class="test-case"><div class="test-case-top"><strong>Приклад 1 · Звичайні покупки</strong><span class="test-pass">Очікування збігається</span></div><p><b>Що перевіряємо:</b> U0002, E00020–E00029 — 10 транзакцій.</p><p><b>Як має працювати:</b> не показувати позначені дублікати чи збої синхронізації.</p><p><b>Що показує прототип:</b> показано, що позначених проблем немає; це не гарантує повної безпомилковості даних.</p></article>
-        <article class="test-case"><div class="test-case-top"><strong>Приклад 2 · Можлива повторна покупка</strong><span class="test-pass">Сценарій відображено</span></div><p><b>Вхід:</b> U0006, E00078 та E00080 — Zalando, 25 серпня, $19.23.</p><p><b>Очікувано:</b> показати збіг і попросити людину перевірити записи.</p><p><b>У демо:</b> показано обидві транзакції та попередження; мітка duplicate_transaction уже є в датасеті.</p></article>
-        <article class="test-case"><div class="test-case-top"><strong>Приклад 3 · Ви змінили категорію</strong><span class="test-pass">Сценарій відображено</span></div><p><b>Вхід:</b> U0005, E00063 та подія E00065, Metro ticket, $13.96.</p><p><b>Очікувано:</b> врахувати вибір користувача в наступних підсумках.</p><p><b>У демо:</b> показано corrected_category = Dining як рішення користувача, а не як доведену помилку AI.</p></article>
-        <article class="test-case"><div class="test-case-top"><strong>Приклад 4 · Банк не оновив дані</strong><span class="test-pass">Сценарій відображено</span></div><p><b>Вхід:</b> U0006, E00077 та E00081 — події sync_failed.</p><p><b>Очікувано:</b> попередити, що фінансовий підсумок може бути неповним.</p><p><b>У демо:</b> показано попередження про затримку надходження транзакцій понад 3 дні.</p></article>
+        <article class="test-case"><div class="test-case-top"><strong>Приклад 1 · Звичайні покупки</strong><span class="test-pass">Очікування збігається</span></div><p><b>Дані для перевірки:</b> 10 звичайних покупок (E00020–E00029).</p><p><b>Очікувана реакція:</b> не показувати попередження, якщо в записах немає відомих проблем.</p><p><b>У прототипі:</b> показано звичайний список покупок без попереджень. Це не гарантує, що всі можливі помилки знайдено.</p></article>
+        <article class="test-case"><div class="test-case-top"><strong>Приклад 2 · Можлива повторна покупка</strong><span class="test-pass">Сценарій відображено</span></div><p><b>Дані для перевірки:</b> дві покупки Zalando на $19.23 в один день (записи E00078 та E00080).</p><p><b>Очікувана реакція:</b> звернути увагу на схожі покупки й попросити користувача перевірити їх.</p><p><b>У прототипі:</b> показано обидві покупки та попередження. У вихідних даних повтор уже позначений — прототип не доводить, що AI знайшов його самостійно.</p></article>
+        <article class="test-case"><div class="test-case-top"><strong>Приклад 3 · Ви змінили категорію</strong><span class="test-pass">Сценарій відображено</span></div><p><b>Дані для перевірки:</b> квиток Metro ticket за $13.96 та збережене виправлення категорії (E00063, E00065).</p><p><b>Очікувана реакція:</b> зберегти категорію, яку вибрав користувач, у наступних підсумках.</p><p><b>У прототипі:</b> показано, що користувач змінив категорію на «Кафе та ресторани». Це його виправлення, а не доведена помилка AI.</p></article>
+        <article class="test-case"><div class="test-case-top"><strong>Приклад 4 · Банк не оновив дані</strong><span class="test-pass">Сценарій відображено</span></div><p><b>Дані для перевірки:</b> два повідомлення про збій оновлення банківських даних (E00077, E00081).</p><p><b>Очікувана реакція:</b> попередити, що частина витрат може ще не відображатися.</p><p><b>У прототипі:</b> показано попередження, що оновлення не надходило понад три дні.</p></article>
       </div>
-      <p class="test-disclaimer">Важливо: це демонстрація на навчальних прикладах. Вона показує, як Pocket має пояснювати можливі проблеми, але не доводить точність AI-моделі та не підключається до вашого банку.</p>
+      <p class="test-disclaimer">Важливо: це інтерактивний прототип на прикладах із даних Pocket. Він демонструє очікувану логіку функції, але не вимірює точність AI-моделі та не підключений до банку.</p>
     </section>
     <details class="source"><summary>Дані та обмеження демо</summary><p id="source">Data #1.a та Data #1.b · користувач U0002 · записи E00020–E00029. Це внутрішні номери навчальної таблиці.</p></details>
   </main>
@@ -381,9 +381,9 @@ let toastTimer;
 function showToast(message){const toast=document.getElementById('toast');toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3500)}
 const pipelineCases = {
 clear:{inputTitle:'10 звичайних транзакцій',input:'Користувач U0002 · записи E00020–E00029.',processTitle:'Перевірка на позначені сигнали',process:'У прикладі немає записів, позначених як duplicate_transaction або sync_failed.',outputTitle:'Позначених проблем немає',output:'Можна переглядати підсумок; це не гарантує відсутності всіх можливих помилок.'},
-duplicate:{inputTitle:'Два схожі платежі',input:'Zalando · 25 серпня · $19.23 · E00078 та E00080.',processTitle:'Порівняння атрибутів',process:'Зіставляємо назву продавця, дату й суму; у датасеті E00080 вже має мітку duplicate_transaction.',outputTitle:'Можливий дублікат',output:'Показуємо збіг і просимо людину перевірити його. Автоматичного видалення немає.'},
-category:{inputTitle:'Подія виправлення категорії',input:'Metro ticket · $13.96 · користувач U0005.',processTitle:'Зчитування рішення користувача',process:'Беремо corrected_category = Dining із події category_corrected.',outputTitle:'Зберегти вибір користувача',output:'Виправлення має враховуватися в наступних підсумках; це не незалежно підтверджена помилка AI.'},
-sync:{inputTitle:'Події збою синхронізації',input:'Користувач U0006 · E00077 та E00081 · sync_failed.',processTitle:'Перевірка повноти даних',process:'Враховуємо примітку про відсутність банківських транзакцій понад 3 дні.',outputTitle:'Підсумок може бути неповним',output:'Попереджаємо користувача та радимо перевірити підключення й повторити синхронізацію.'}
+duplicate:{inputTitle:'Два схожі платежі',input:'Zalando · 25 серпня · $19.23 · E00078 та E00080.',processTitle:'Порівняння атрибутів',process:'Порівнюємо магазин, дату та суму. У вихідних даних один із записів уже позначений як можливий повтор.',outputTitle:'Можливий дублікат',output:'Показуємо збіг і просимо людину перевірити його. Автоматичного видалення немає.'},
+category:{inputTitle:'Ви змінили категорію',input:'Metro ticket · $13.96 · користувач U0005.',processTitle:'Зберігаємо ваш вибір',process:'Враховуємо категорію, яку користувач сам змінив на «Кафе та ресторани».',outputTitle:'Врахувати вашу категорію',output:'Виправлення має враховуватися в наступних підсумках; це не незалежно підтверджена помилка AI.'},
+sync:{inputTitle:'Банк не оновив операції',input:'Користувач U0006 · E00077 та E00081 · sync_failed.',processTitle:'Перевіряємо, чи всі витрати надійшли',process:'Враховуємо повідомлення, що банківські дані не оновлювалися понад три дні.',outputTitle:'Підсумок може бути неповним',output:'Попереджаємо користувача та радимо перевірити підключення й повторити синхронізацію.'}
 };
 function updatePipeline(key){const p=pipelineCases[key];document.getElementById('pipeline-input-title').textContent=p.inputTitle;document.getElementById('pipeline-input').textContent=p.input;document.getElementById('pipeline-process-title').textContent=p.processTitle;document.getElementById('pipeline-process').textContent=p.process;document.getElementById('pipeline-output-title').textContent=p.outputTitle;document.getElementById('pipeline-output').textContent=p.output;}
 function show(key){

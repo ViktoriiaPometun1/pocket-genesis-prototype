@@ -443,56 +443,58 @@ body{background:#f4f4ef}
 
   <div class="view" id="review-view" hidden>
     <section class="examiner-head">
-      <p class="eyebrow">Окремий розділ · матеріали до захисту</p>
-      <h1>Пояснення для комісії</h1>
-      <p>Тут зібрано логіку сценаріїв, межі демонстрації, тестові приклади та розрахунок витрат. Ця інформація не є частиною інтерфейсу користувача.</p>
+      <p class="eyebrow">Матеріали до захисту</p>
+      <h1>Data Check · Pocket</h1>
+      <p>Призначення функції, сценарії перевірки та оцінка витрат.</p>
     </section>
+
     <section class="examiner-card">
-      <h2>Що саме демонструє прототип</h2>
-      <p>Це клікабельний концепт майбутньої функції Data Check у Pocket. Користувач може переглянути чотири сценарії та взаємодіяти з результатами: перевірити можливий повтор, підтвердити власну категорію або отримати підказку щодо синхронізації.</p>
+      <h2>1. Мета та формат прототипу</h2>
+      <p><strong>Data Check</strong> — концепція AI-функції для виявлення можливих помилок у фінансових даних Pocket: повторних транзакцій, змін категорій і проблем синхронізації.</p>
       <ul>
-        <li>Інтерфейс працює на заздалегідь підготовлених навчальних даних.</li>
-        <li>Реальна AI-модель та банківське підключення не інтегровані.</li>
-        <li>Сценарії показують бажану логіку майбутньої функції, а не точність реальної AI-моделі.</li>
-        <li>Будь-яке виправлення чи видалення транзакції в реальному продукті має відбуватися лише після підтвердження користувача.</li>
+        <li>Клікабельна демонстрація на підготовлених навчальних даних.</li>
+        <li>Показує логіку: вхідні дані → перевірка → результат.</li>
+        <li>Реальна AI-модель і банківська інтеграція в прототипі не реалізовані.</li>
+        <li>Зміни транзакцій у майбутньому продукті мають виконуватися лише після підтвердження користувача.</li>
       </ul>
     </section>
-        <section class="pipeline" aria-label="Як працює перевірка покупок">
-      <div class="pipeline-head"><h3>Як Pocket перевіряє ваші витрати</h3><span class="pipeline-note">Навчальна демонстрація · не підключена до банку</span></div>
+
+    <section class="pipeline" aria-label="Логіка роботи Data Check">
+      <div class="pipeline-head"><h3>2. Логіка роботи</h3><span class="pipeline-note">Input → Processing → Output</span></div>
       <div class="pipeline-grid">
-        <div class="pipeline-step"><span>1 · Вхідні дані (Input)</span><strong id="pipeline-input-title">Ваші покупки та платежі</strong><p id="pipeline-input">Pocket переглядає записи, які надійшли з банку або були внесені вами.</p></div>
-        <div class="pipeline-step"><span>2 · Перевірка (Processing)</span><strong id="pipeline-process-title">Шукаємо незвичні ситуації</strong><p id="pipeline-process">Пояснюємо, чому з’явилося попередження: наприклад, дві покупки схожі або банк давно не передавав нові записи.</p></div>
-        <div class="pipeline-step"><span>3 · Результат (Output)</span><strong id="pipeline-output-title">Пояснюємо результат</strong><p id="pipeline-output">Показуємо, що саме варто перевірити, і пропонуємо наступний крок. Рішення залишається за вами.</p></div>
+        <div class="pipeline-step"><span>1 · Input</span><strong id="pipeline-input-title">Фінансові записи</strong><p id="pipeline-input">Транзакції та події синхронізації з навчального набору даних.</p></div>
+        <div class="pipeline-step"><span>2 · Processing</span><strong id="pipeline-process-title">Перевірка даних</strong><p id="pipeline-process">Аналіз можливих повторів, змін категорій і перерв у синхронізації.</p></div>
+        <div class="pipeline-step"><span>3 · Output</span><strong id="pipeline-output-title">Результат і рекомендація</strong><p id="pipeline-output">Повідомлення про можливу проблему та наступний крок для користувача.</p></div>
       </div>
     </section>
 
-    <p class="pipeline-disclaimer"><strong>Важливе обмеження:</strong> у сценарії з дублікатом позначка про повтор уже міститься у вихідному навчальному датасеті. У прототипі не відбувається самостійне AI-виявлення помилки.</p>
-        <section class="test-report" id="tests" aria-labelledby="test-report-title">
-      <div class="test-report-head"><div><h3 id="test-report-title">Як ми перевірили прототип</h3><p>Чотири приклади з навчальних даних Pocket: вхідні дані, очікувана реакція та результат прототипу</p></div><span class="test-count">4 сценарії</span></div>
+    <section class="test-report" id="tests" aria-labelledby="test-report-title">
+      <div class="test-report-head"><div><h3 id="test-report-title">3. Тестові сценарії</h3><p>Чотири приклади з навчальних даних Pocket.</p></div><span class="test-count">4 сценарії</span></div>
       <div class="test-cases">
-        <article class="test-case"><div class="test-case-top"><strong>Приклад 1 · Звичайні покупки</strong><span class="test-pass">Перевірено в демо</span></div><p><b>Дані для перевірки:</b> 10 звичайних покупок (E00020–E00029).</p><p><b>Очікувана реакція:</b> не показувати попередження, якщо в записах немає відомих проблем.</p><p><b>У прототипі:</b> показано звичайний список покупок без попереджень. Це не гарантує, що всі можливі помилки знайдено.</p></article>
-        <article class="test-case"><div class="test-case-top"><strong>Приклад 2 · Можлива повторна покупка</strong><span class="test-pass">Перевірено в демо</span></div><p><b>Дані для перевірки:</b> дві покупки Zalando на $19.23 в один день (записи E00078 та E00080).</p><p><b>Очікувана реакція:</b> звернути увагу на схожі покупки й попросити користувача перевірити їх.</p><p><b>У прототипі:</b> показано обидві покупки та попередження. У вихідних даних повтор уже позначений — прототип не доводить, що AI знайшов його самостійно.</p></article>
-        <article class="test-case"><div class="test-case-top"><strong>Приклад 3 · Ви змінили категорію</strong><span class="test-pass">Сценарій відображено</span></div><p><b>Дані для перевірки:</b> квиток Metro ticket за $13.96 та збережене виправлення категорії (E00063, E00065).</p><p><b>Очікувана реакція:</b> зберегти категорію, яку вибрав користувач, у наступних підсумках.</p><p><b>У прототипі:</b> показано, що користувач змінив категорію на «Кафе та ресторани». Це його виправлення, а не доведена помилка AI.</p></article>
-        <article class="test-case"><div class="test-case-top"><strong>Приклад 4 · Банк не оновив дані</strong><span class="test-pass">Сценарій відображено</span></div><p><b>Дані для перевірки:</b> два повідомлення про збій оновлення банківських даних (E00077, E00081).</p><p><b>Очікувана реакція:</b> попередити, що частина витрат може ще не відображатися.</p><p><b>У прототипі:</b> показано попередження, що оновлення не надходило понад три дні.</p></article>
+        <article class="test-case"><div class="test-case-top"><strong>1. Звичайні транзакції</strong><span class="test-pass">Відображено</span></div><p><b>Дані:</b> E00020–E00029 · 10 покупок.</p><p><b>Очікувано:</b> не показувати попередження за відсутності позначених проблем.</p><p><b>Результат:</b> список покупок без попереджень.</p></article>
+        <article class="test-case"><div class="test-case-top"><strong>2. Можливий дублікат</strong><span class="test-pass">Відображено</span></div><p><b>Дані:</b> Zalando · $19.23 · E00078 та E00080.</p><p><b>Очікувано:</b> позначити схожі записи для перевірки користувачем.</p><p><b>Результат:</b> показано обидві транзакції та попередження. Дублікат уже позначений у вихідному датасеті.</p></article>
+        <article class="test-case"><div class="test-case-top"><strong>3. Зміна категорії</strong><span class="test-pass">Відображено</span></div><p><b>Дані:</b> Metro ticket · $13.96 · E00063 та E00065.</p><p><b>Очікувано:</b> зберегти категорію, обрану користувачем.</p><p><b>Результат:</b> показано збереження категорії «Кафе та ресторани».</p></article>
+        <article class="test-case"><div class="test-case-top"><strong>4. Помилка синхронізації</strong><span class="test-pass">Відображено</span></div><p><b>Дані:</b> E00077 та E00081 · події sync_failed.</p><p><b>Очікувано:</b> попередити про можливу неповноту фінансових даних.</p><p><b>Результат:</b> показано попередження про перерву в оновленні.</p></article>
       </div>
-      <p class="test-disclaimer">Важливо: прототип відтворює сценарії на навчальних даних. Це перевірка інтерфейсу та правил, а не вимірювання точності AI. Реальної AI-моделі й підключення до банку тут немає.</p>
+      <p class="test-disclaimer">Тестування підтверджує відображення сценаріїв і логіку інтерфейсу. Точність AI не оцінювалася, оскільки AI-модель не інтегрована.</p>
     </section>
 
     <section class="examiner-card">
-      <h2>Оновлена частота перевірок: щотижня</h2>
-      <p>Зауваження щодо щомісячної перевірки враховано. Для Data Check закладаємо 4 перевірки на місяць (одна на тиждень). Це планове припущення для unit economics; у продукті користувач також може запускати перевірку вручну в межах ліміту.</p>
+      <h2>4. Unit Economics · щотижнева перевірка</h2>
+      <p>У моделі передбачено 4 перевірки Data Check на місяць — одну на тиждень.</p>
       <div class="economics-grid">
-        <div class="econ"><small>Вартість одного виклику</small><strong>$0.0051</strong><span>12 000 input + 600 output токенів</span></div>
-        <div class="econ"><small>Data Check · 4 рази/міс.</small><strong>$0.0204</strong><span>На одного платного користувача</span></div>
-        <div class="econ"><small>Разом з AI Insights</small><strong>$0.0804</strong><span>На користувача за місяць</span></div>
-        <div class="econ"><small>Використання AI-бюджету</small><strong>9.47%</strong><span>Ліміт: $0.84915 на користувача</span></div>
-        <div class="econ"><small>Data Check · база 5 223</small><strong>$106.55</strong><span>Орієнтовні витрати на місяць</span></div>
-        <div class="econ"><small>Усі AI-витрати · база 5 223</small><strong>$419.93</strong><span>AI Insights + Data Check</span></div>
+        <div class="econ"><small>Один виклик</small><strong>$0.0051</strong><span>12 000 input + 600 output токенів</span></div>
+        <div class="econ"><small>Data Check · 4/міс.</small><strong>$0.0204</strong><span>На платного користувача</span></div>
+        <div class="econ"><small>AI разом з Insights</small><strong>$0.0804</strong><span>На користувача за місяць</span></div>
+        <div class="econ"><small>Частка AI-бюджету</small><strong>9.47%</strong><span>За ліміту $0.84915</span></div>
+        <div class="econ"><small>Data Check · 5 223 користувачі</small><strong>$106.55</strong><span>Витрати на місяць</span></div>
+        <div class="econ"><small>Усі AI-витрати · 5 223</small><strong>$419.93</strong><span>AI Insights + Data Check</span></div>
       </div>
-      <p><strong>Оцінка окупності:</strong> орієнтовний break-even uplift — 0.07 п.п. продовження підписки за умови чотирьох додаткових місяців після першого продовження. Розрахунок використовує маржу $7.5111 на користувача після комісії платформи, інших змінних витрат та AI.</p>
-      <p class="examiner-foot">Припущення моделі: 4 перевірки на місяць; одна перевірка — 12 000 вхідних і 600 вихідних токенів; ціна одного виклику — $0.0051. Це оцінка витрат, а не фактична телеметрія інтегрованої моделі. Сума на місяць розрахована як 4 тижневі перевірки.</p>
+      <p><strong>Точка беззбитковості:</strong> орієнтовне зростання renewal на 0.07 п.п. за умови чотирьох додаткових місяців після першого продовження. Розрахункова маржа — $7.5111 на користувача.</p>
+      <p class="examiner-foot">Припущення: 4 виклики на місяць; вартість одного виклику — $0.0051. Це прогнозна оцінка витрат.</p>
     </section>
-    <details class="source"><summary>Джерела тестових даних</summary><p id="source">Навчальні таблиці Data #1.a та Data #1.b. Номери записів наведені для звірки з вихідним датасетом.</p></details>
+
+    <details class="source"><summary>Джерела даних</summary><p id="source">Навчальні таблиці Data #1.a та Data #1.b. Коди транзакцій наведені для звірки з вихідними даними.</p></details>
   </div>
   <footer class="footer">Клікабельний навчальний концепт Pocket · Data Check. Не підключений до банку та не змінює реальні транзакції.</footer>
 </div>
